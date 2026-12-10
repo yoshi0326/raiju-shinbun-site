@@ -1,0 +1,667 @@
+/* 雷獣新聞：WSJ（ウォール・ストリート・ジャーナル）風デザイン
+   古き良きアメリカの新聞のように、ベージュの紙色＋黒い太セリフ見出し＋細い罫線で区切る洋新聞スタイル */
+body {
+  /* 机の色：濃い焦げ茶。中央だけほんのり明るくして、ランプの光で紙が浮く感じにする */
+  background-color: #3a2a1a;
+  /* 木目：細い縞を2種類の周期で重ね、角度を1度だけずらして機械的な直線にしない。
+     3層目は板の継ぎ目（約190pxごと） */
+  background-image:
+    radial-gradient(ellipse at 50% 38%, rgba(255, 220, 160, 0.10) 0%, rgba(0, 0, 0, 0.28) 92%),
+    repeating-linear-gradient(179deg, rgba(0, 0, 0, 0.20) 0 2px, rgba(0, 0, 0, 0) 2px 8px),
+    repeating-linear-gradient(181deg, rgba(255, 214, 150, 0.06) 0 3px, rgba(0, 0, 0, 0) 3px 13px),
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0 2px, rgba(255, 220, 170, 0.07) 2px 4px, rgba(0, 0, 0, 0) 4px 190px);
+  color: #111111;
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "MS Mincho", serif;
+  margin: 0;
+  padding: 16px;
+}
+
+.paper, .masthead {
+  background-color: #f7f3e8;
+  /* 紙質の表現：SVGノイズで紙の粒子（ざらつき）を敷き、放射グラデーションで縁だけわずかに古びさせる。
+     ノイズは茶系の色を低不透明度で乗せるので、ベージュの紙色と喧嘩しない */
+  background-image:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 38%, rgba(101, 84, 48, 0.22) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='m'><feTurbulence type='fractalNoise' baseFrequency='0.011' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.42 0 0 0 0 0.33 0 0 0 0 0.16 0 0 0 0.12 0'/></filter><rect width='600' height='600' filter='url(%23m)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.23 0 0 0 0 0.19 0 0 0 0 0.10 0 0 0 0.28 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");
+  background-size: auto, 600px 600px, 240px 240px;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 28px;
+  /* 紙が机に置かれている感じ：近い影＋遠い影の二重 */
+  box-shadow: 0 1px 2px rgba(60, 50, 20, 0.28), 0 10px 28px rgba(60, 50, 20, 0.28);
+}
+
+.masthead {
+  border-bottom: 1px solid #111111;
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.masthead-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #555555;
+  border-bottom: 1px solid #d3ccb6;
+  padding-bottom: 6px;
+  letter-spacing: 0.05em;
+}
+
+.title {
+  font-family: "Playfair Display", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  margin: 10px 0 2px;
+}
+.title small { font-size: 24px; letter-spacing: 0.1em; }
+
+/* 旧・和風の題字額縁（現在は未使用。戻すとき用に残してある） */
+.nameplate {
+  border: 3px solid #111111;
+  background: repeating-linear-gradient(45deg, #a39c88 0, #a39c88 6px, #cfc9b8 6px, #cfc9b8 12px);
+  padding: 10px;
+  margin: 12px 0 8px;
+}
+.nameplate .title {
+  background: #f7f3e8;
+  margin: 0;
+  padding: 8px 0 10px;
+}
+
+/* WSJ風の題字：太い罫＋細い罫の二重線と、英字の太セリフ題字 */
+.nameplate.wsj {
+  border: none;
+  background: none;
+  border-top: 6px solid #111111;
+  border-bottom: 2px solid #111111;
+  padding: 4px 0 10px;
+  margin: 12px 0 8px;
+}
+.nameplate.wsj::before {
+  content: "";
+  display: block;
+  border-top: 1px solid #111111;
+  margin-bottom: 8px;
+}
+.title-jp {
+  font-size: 15px;
+  letter-spacing: 0.6em;
+  margin: 0;
+  color: #111111;
+}
+.title-en {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  font-size: 58px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  margin: 2px 0 2px;
+}
+/* 番組表など下のページ用に、少し小さくした題字 */
+.nameplate.wsj.compact .title-en { font-size: 40px; }
+.title-sub { font-size: 14px; letter-spacing: 0.5em; margin: 2px 0 0; color: #555555; }
+
+.tagline { margin: 0 0 8px; font-size: 13px; color: #555555; letter-spacing: 0.08em; }
+
+/* 題字下の数字の帯（株価ティッカーの雷獣版）。区切りは縦の罫線 */
+.ticker {
+  text-align: center;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: #3d382e;
+  border-top: 1px solid #d3ccb6;
+  padding: 6px 0 2px;
+  margin-top: 4px;
+}
+.ticker span { display: inline-block; white-space: nowrap; }
+.ticker span + span {
+  border-left: 1px solid #b8b09a;
+  padding-left: 14px;
+  margin-left: 14px;
+}
+
+.nav {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  align-items: center;
+  border-top: 1px solid #d3ccb6;
+  padding-top: 8px;
+}
+
+.nav a { color: #111111; font-weight: bold; text-decoration: none; font-size: 14px; letter-spacing: 0.05em; }
+.nav a:hover { text-decoration: underline; }
+
+.refresh-btn {
+  background: #f7f3e8;
+  border: 1px solid #111111;
+  padding: 4px 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.refresh-btn:hover { background: #efe8d2; }
+
+.notice { color: #555555; font-size: 14px; }
+
+/* トップ記事：白地に黒の太セリフ大見出し（WSJ一面の型） */
+.top-story { border-bottom: 2px solid #111111; padding: 18px 0; }
+.kicker {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #5a5348;
+  margin: 0;
+  text-align: left;
+  letter-spacing: 0.15em;
+}
+.headline {
+  font-family: "Playfair Display", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 34px;
+  font-weight: 700;
+  margin: 8px 0 12px;
+  line-height: 1.4;
+  text-align: left;
+}
+.headline a { color: #111111; text-decoration: none; }
+.headline a:hover { text-decoration: underline; }
+
+/* 副見出し（デッキ）：見出しの下に置く1行の文脈。見出しより小さく、本文より大きく、色は落とす */
+.deck {
+  font-size: 15px;
+  color: #5a5348;
+  text-align: left;
+  margin: -4px 0 14px;
+  letter-spacing: 0.08em;
+}
+
+.top-body { display: flex; gap: 16px; align-items: flex-start; }
+.top-text { flex: 1; min-width: 0; }
+.body-text {
+  font-size: 14px;
+  line-height: 1.9;
+  text-align: justify;
+  margin: 8px 0 0;
+}
+.top-thumb { width: 320px; max-width: 45%; border: 1px solid #d3ccb6; }
+.lead { font-size: 16px; line-height: 1.9; margin: 0; }
+
+/* カテゴリ別セクション（WSJ式）：太見出し＋特集1本（サムネ左）＋テキスト記事 */
+.category { margin-top: 30px; }
+.cat-head {
+  border-top: 2px solid #111111;
+  padding-top: 8px;
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-family: "Playfair Display", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+.cat-feature { display: flex; flex-direction: column; gap: 8px; padding: 8px 0 4px; }
+.cat-thumb { width: 280px; max-width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid #d3ccb6; }
+.cat-channel { font-size: 12px; color: #767676; margin: 0 0 4px; }
+.cat-title { font-size: 18px; font-weight: 700; line-height: 1.5; margin: 0; }
+.cat-title a { color: #111111; text-decoration: none; }
+.cat-title a:hover { text-decoration: underline; }
+.cat-item { border-top: 1px solid #e0dac6; padding: 8px 0; margin: 0; font-size: 14px; }
+.cat-item a { color: #111111; }
+
+.week-weather { margin-top: 10px; }
+.week-day {
+  display: grid;
+  grid-template-columns: 118px 1fr 56px 56px 76px;
+  align-items: center;
+  border-top: 1px solid #e0dac6;
+  padding: 4px 0;
+  font-size: 13px;
+}
+.week-head {
+  border-top: none;
+  border-bottom: 1px solid #b8b09a;
+  font-size: 12px;
+  color: #5a5348;
+  letter-spacing: 0.08em;
+}
+.wd-max, .wd-min, .wd-rain { text-align: right; }
+.wd-rain { color: #315c8c; }
+.city-weather-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 16px 0 2px;
+}
+
+.rank-box { margin-top: 20px; }
+.rank-list { list-style: none; margin: 0; padding: 0; }
+.rank-list li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid #e0dac6;
+  padding: 8px 0;
+  font-size: 14px;
+}
+.rank-thumb { flex: none; width: 112px; }
+.rank-thumb img {
+  width: 112px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  border: 1px solid #e0dac6;
+}
+.rank-no {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 22px;
+  font-weight: 800;
+  min-width: 28px;
+  text-align: center;
+}
+.rank-title { flex: 1; }
+.rank-title a { color: #111111; }
+/* 写真の階層：ランキング1位だけ写真と見出しを大きくする */
+.rank-first .rank-thumb { width: 200px; }
+.rank-first .rank-thumb img { width: 200px; }
+.rank-first .rank-title { font-size: 16px; font-weight: 700; line-height: 1.5; }
+.rank-channel { color: #555555; font-size: 12px; white-space: nowrap; }
+.rank-views { color: #555555; font-size: 13px; white-space: nowrap; }
+.rank-note { color: #555555; font-size: 12px; margin: 0 0 8px; }
+.rank-more { text-align: right; font-size: 13px; margin: 8px 0 0; }
+.rank-more a { color: #111111; }
+
+.issue-list { list-style: none; margin: 0; padding: 0; }
+.issue-list li {
+  border-bottom: 1px solid #e0dac6;
+  padding: 10px 0;
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.issue-no { font-size: 18px; font-weight: bold; color: #111111; }
+.issue-date { font-size: 13px; color: #555555; }
+.issue-top { font-size: 14px; }
+
+.columns { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; padding-top: 8px; }
+/* 欄の見出し：上に太い罫を引くWSJのセクション見出し型 */
+.box h3 {
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 16px;
+  font-weight: 700;
+  border-top: 3px solid #111111;
+  padding-top: 8px;
+  margin: 14px 0 8px;
+  letter-spacing: 0.08em;
+}
+
+.video-list { list-style: none; margin: 0; padding: 0; }
+.video-list li { padding: 6px 0; border-bottom: 1px solid #e0dac6; font-size: 14px; line-height: 1.6; }
+.video-list a { color: #111111; }
+.v-time { color: #767676; font-size: 12px; margin-right: 6px; }
+.v-channel { background: #efe8d2; border: 1px solid #d3ccb6; font-size: 12px; padding: 1px 6px; margin-right: 6px; }
+
+.plain-list { list-style: none; margin: 0; padding: 0; font-size: 14px; line-height: 1.9; }
+.weather { font-size: 15px; line-height: 1.8; }
+.members { font-size: 14px; line-height: 1.9; }
+
+.section-title {
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 20px;
+  font-weight: 700;
+  border-bottom: 2px solid #111111;
+  padding-bottom: 6px;
+  margin: 22px 0 0;
+  letter-spacing: 0.08em;
+}
+
+.program-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-auto-rows: 1fr; /* 行の高さをそろえて、上下のズレをなくす */
+  gap: 0;
+  border-top: 1px solid #d3ccb6;
+  border-left: 1px solid #d3ccb6;
+}
+
+.channel-col {
+  border-right: 1px solid #d3ccb6;
+  border-bottom: 1px solid #d3ccb6;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+}
+.channel-name {
+  font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+  background: #f7f3e8;
+  margin: -10px -10px 8px;
+  padding: 8px 4px;
+  border-bottom: 2px solid #111111;
+}
+.channel-name a { color: #111111; text-decoration: none; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.channel-name a:hover { text-decoration: underline; }
+
+.program-item { font-size: 13px; line-height: 1.6; padding: 5px 0; border-bottom: 1px solid #e9e3cf; }
+.program-item a {
+  color: #111111;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* タイトルは最大2行まで */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 3.2em; /* 1行タイトルでも2行分の高さを確保して、左右のズレを防ぐ */
+}
+.p-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; border: 1px solid #d3ccb6; margin-bottom: 4px; }
+.p-time { display: block; color: #767676; font-size: 12px; }
+.no-info { color: #999999; font-size: 13px; text-align: center; }
+
+.colophon {
+  border-top: 1px solid #d3ccb6;
+  margin-top: 20px;
+  padding-top: 8px;
+  font-size: 12px;
+  color: #767676;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .columns { grid-template-columns: 1fr; }
+  .title { font-size: 38px; }
+  .title-en { font-size: 34px; }
+  .top-body { flex-direction: column; }
+  .top-thumb { max-width: 100%; width: 100%; }
+}
+
+/* ===== 雷獣マーケット（株価表風） ===== */
+.market-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.market-table th, .market-table td {
+  padding: 3px 6px;
+  border-bottom: 1px solid #ddd3bd;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.market-table th { border-top: 2px solid #2b2b2b; border-bottom: 1px solid #2b2b2b; font-weight: 700; }
+.market-table .m-left { text-align: left; white-space: normal; }
+.m-up { color: #9c2b2b; }
+.m-down { color: #2b4c9c; }
+.graph-title { margin: 14px 0 4px; font-weight: 700; font-size: 13px; }
+.sub-graph { width: 100%; height: 90px; display: block; }
+.sub-graph polyline { stroke: #2b2b2b; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.graph-note { margin: 2px 0 0; font-size: 12px; color: #6b6252; }
+
+/* ランキングページの小見出し */
+.rank-subhead {
+  margin: 26px 0 4px;
+  font-family: "Noto Serif JP", serif;
+  font-size: 19px;
+  border-top: 3px double #2b2b2b;
+  padding-top: 10px;
+}
+.goal-graph { height: 150px; margin-top: 4px; }
+
+/* ===== 100万人グラフ（FT/WSJ風） ===== */
+.goal-chart { width: 100%; height: auto; display: block; margin-top: 2px; }
+.goal-chart .grid { stroke: #ded3ba; stroke-width: 1; }
+.goal-chart .axis { stroke: #b3a888; stroke-width: 1; }
+.goal-chart .ylab, .goal-chart .xlab {
+  font-family: "Noto Serif JP", serif;
+  font-size: 10px;
+  fill: #8a7f68;
+}
+.goal-chart .actual { stroke: #23272e; stroke-width: 2; fill: none; }
+.goal-chart .actual-fill { fill: #23272e; opacity: 0.05; }
+.goal-chart .target { stroke: #a03d2a; stroke-width: 1.4; stroke-dasharray: 5 4; fill: none; }
+.goal-chart .now-dot { fill: #23272e; }
+.goal-chart .now-label { font-family: "Noto Serif JP", serif; font-size: 11.5px; font-weight: 700; fill: #23272e; }
+.goal-chart .goal-label { font-family: "Noto Serif JP", serif; font-size: 11.5px; font-weight: 700; fill: #a03d2a; }
+.graph-sub { font-size: 11px; color: #8a7f68; margin: 1px 0 4px; }
+
+/* ===== グラフのアニメーション ===== */
+.goal-chart .actual {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw-line 4.5s ease-out 0.3s forwards;
+}
+.goal-chart .actual-fill { opacity: 0; animation: fade-fill 1.2s ease 4.3s forwards; }
+.goal-chart .shield-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  animation: pop-in 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.goal-chart .fade-late { opacity: 0; animation: fade-in 0.8s ease forwards; }
+.goal-chart .silver-label {
+  font-family: "Noto Serif JP", serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: #6d7278;
+}
+@keyframes draw-line { to { stroke-dashoffset: 0; } }
+@keyframes fade-fill { to { opacity: 0.05; } }
+@keyframes fade-in { to { opacity: 1; } }
+@keyframes pop-in { to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .goal-chart .actual { animation: none; stroke-dashoffset: 0; }
+  .goal-chart .actual-fill { animation: none; opacity: 0.05; }
+  .goal-chart .shield-pop { animation: none; transform: scale(1); }
+  .goal-chart .fade-late { animation: none; opacity: 1; }
+}
+.replay-row { text-align: right; margin: 2px 0 0; }
+.replay-btn {
+  font-family: inherit;
+  font-size: 11px;
+  color: #8a7f68;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 0;
+}
+.replay-btn:hover { color: #2b2b2b; text-decoration: underline; }
+
+/* 線は等速で、先端の点と同期させる */
+.goal-chart .actual { animation: draw-line 3.2s linear 0.3s forwards; }
+.goal-chart .actual-fill { animation-delay: 3s; }
+.goal-chart .head-dot { fill: #23272e; }
+
+/* 一個前の線アニメーションに戻す */
+.goal-chart .actual { animation: draw-line 4.5s ease-out 0.3s forwards; }
+.goal-chart .actual-fill { animation-delay: 4.3s; }
+
+/* ===== 文字サイズの階段（見出し20／小見出し15／本文14／表13／注記12） ===== */
+.graph-title { font-size: 15px; }
+.market-table { font-size: 13px; }
+.place-note { font-size: 12px; color: #6b6252; margin: -6px 0 8px; }
+
+/* ===== 番組表・ランキングの体裁統一（同じ階段に揃える） ===== */
+.box h3 { font-size: 20px; }
+.channel-name { font-size: 15px; }
+.rank-subhead { font-size: 20px; }
+.rank-list li { font-size: 14px; }
+
+/* ===== 紙の新聞化：ページ表記・組版・印刷 ===== */
+body { font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "MS Mincho", serif; }
+.page-label { text-align: right; font-size: 11px; letter-spacing: 0.3em; color: #8a7f68; margin: 0 0 6px; }
+.page-turn {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 2px solid #111111;
+  margin-top: 30px;
+  padding-top: 10px;
+  font-size: 13.5px;
+}
+.page-turn a { color: #111111; text-decoration: none; font-weight: 700; }
+.page-turn a:hover { text-decoration: underline; }
+
+.cat-item { line-height: 1.8; }
+.rank-list li { line-height: 1.7; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #ffffff; padding: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .nav, .replay-row, .page-turn { display: none !important; }
+  .box, .category, .channel-col, .top-story { break-inside: avoid; }
+  a { color: #111111; }
+  .goal-chart .actual { animation: none !important; stroke-dashoffset: 0; }
+  .goal-chart .actual-fill { animation: none !important; opacity: 0.05; }
+  .goal-chart .shield-pop { animation: none !important; transform: scale(1); }
+  .goal-chart .fade-late { animation: none !important; opacity: 1; }
+}
+
+/* 紙面送りを目立たせる：二重罫＋帯 */
+.page-turn {
+  border-top: 4px double #111111;
+  border-bottom: 1px solid #b3a888;
+  background: #f0e9d6;
+  padding: 13px 16px;
+  font-size: 15.5px;
+  letter-spacing: 0.06em;
+  margin-top: 36px;
+}
+
+/* 面の上の帯（ページ表記＋上部の紙面送り） */
+.page-band {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #f0e9d6;
+  border-top: 1px solid #b3a888;
+  border-bottom: 4px double #111111;
+  padding: 9px 16px;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  margin-bottom: 18px;
+}
+.page-band a { color: #111111; text-decoration: none; font-weight: 700; }
+.page-band a:hover { text-decoration: underline; }
+.page-band .band-label { font-weight: 700; color: #555555; }
+@media print { .page-band { display: none !important; } }
+
+/* 本日のニュース */
+.news-list { list-style: none; margin: 0; padding: 0; }
+.news-list li { padding: 7px 0; border-bottom: 1px solid #e0dac6; font-size: 14px; line-height: 1.8; }
+.news-list li:last-child { border-bottom: none; }
+.news-list a { color: #111111; }
+
+/* チャンネルアイコンをトップ画像の代替にする場合（丸く切り抜く） */
+.top-thumb.icon { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; }
+
+/* 本紙のつくり方 */
+.about-sec { margin-bottom: 26px; }
+.about-sec p { font-size: 14px; line-height: 2.0; margin: 8px 0 0; }
+.colophon a { color: #555555; }
+
+
+/* ===== 新聞化：多段組み・写真キャプション・密度 ===== */
+.category-flow { column-count: 2; column-gap: 30px; column-rule: 1px solid #d8d0b8; }
+.category-flow .category { break-inside: avoid; margin-top: 0; padding: 20px 0 4px; }
+.category-flow .category:first-child { padding-top: 8px; }
+@media (max-width: 640px) { .category-flow { column-count: 1; } }
+.top-fig { margin: 0; flex-shrink: 0; }
+.top-fig figcaption { font-size: 11.5px; color: #555555; line-height: 1.6; margin-top: 5px; max-width: 320px; }
+.lead { text-align: justify; }
+.box { margin-top: 20px; }
+.rank-list li { padding: 6px 0; }
+.news-list li { padding: 6px 0; }
+
+/* トップ写真を大きく／カテゴリは左右の段を揃えるグリッドに */
+.top-fig { flex: 0 1 440px; }
+.top-thumb { width: 100%; max-width: 440px; }
+.top-fig figcaption { max-width: 440px; }
+.top-fig.icon-fig { flex-basis: 200px; }
+.category-flow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 30px;
+  /* 中央の縦線はカテゴリ見出しの罫線位置から始める（上へはみ出させない） */
+  background-image: linear-gradient(#d8d0b8, #d8d0b8);
+  background-size: 1px calc(100% - 30px);
+  background-position: center 30px;
+  background-repeat: no-repeat;
+}
+.category-flow .category { padding: 20px 0 10px; }
+@media (max-width: 640px) {
+  .category-flow { grid-template-columns: 1fr; background: none; }
+}
+
+/* 先頭カテゴリだけ上余白を減らす旧ルールを打ち消す（左右の頭を揃える） */
+.category-flow .category:first-child { padding-top: 20px; }
+
+/* 編集部からのお知らせ */
+.notice-box { border: 1px solid #b8b09a; padding: 14px 18px; background: #f1ead6; }
+.notice-title { font-size: 16px; font-weight: 700; margin: 6px 0 0; }
+
+/* 編集画面（開発時だけ） */
+.admin-note { font-size: 13px; line-height: 1.9; color: #5a5348; }
+.admin-head { font-size: 18px; margin: 28px 0 10px; border-top: 2px solid #23272e; padding-top: 14px; }
+.admin-form label { display: block; font-size: 13px; font-weight: 700; margin: 14px 0 4px; }
+.admin-form input[type="text"], .admin-form textarea {
+  width: 100%; box-sizing: border-box; font: inherit; font-size: 14px;
+  padding: 8px 10px; border: 1px solid #b8b09a; background: #fffdf6;
+}
+.admin-save {
+  margin-top: 22px; font: inherit; font-size: 15px; font-weight: 700;
+  padding: 10px 28px; border: 2px solid #23272e; background: #23272e; color: #f7f3e8; cursor: pointer;
+}
+.admin-recent { font-size: 13px; line-height: 2; }
+
+/* スマホ幅：天気表の列を詰めてはみ出させない */
+@media (max-width: 640px) {
+  .week-day, .week-head { grid-template-columns: 88px 1fr 44px 44px 60px; font-size: 12.5px; }
+  .ticker { font-size: 11.5px; }
+  .headline { font-size: 24px; }
+}
+
+/* スマホ幅の紙面調整（2026-12-10 本人の目視指摘） */
+@media (max-width: 640px) {
+  /* 番組表：写真を左に小さく、時刻と題を右に。スクロール量を減らす */
+  .program-grid { grid-auto-rows: auto; }
+  .program-item {
+    display: grid; grid-template-columns: 112px 1fr; column-gap: 10px; align-items: start;
+  }
+  .p-thumb { grid-row: span 2; margin-bottom: 0; }
+  .program-item a { min-height: 0; }
+  /* トップ写真の下の余白（縦積みで高さ440pxが残る問題）を消す */
+  .top-fig { flex: none; }
+  /* 文字を一段小さく */
+  .headline { font-size: 22px; }
+  .lead { font-size: 14.5px; }
+  .body-text { font-size: 13.5px; }
+  .cat-title { font-size: 16px; }
+}
+
+/* スマホ幅：ランキングの題が縦に潰れる問題。チャンネル名と回数は2行目へ */
+@media (max-width: 640px) {
+  .rank-list li { flex-wrap: wrap; }
+  .rank-title { flex: 1 1 50%; }
+  .rank-channel { order: 4; margin-left: 154px; }
+  .rank-views { order: 5; }
+  .rank-first .rank-thumb, .rank-first .rank-thumb img { width: 140px; }
+}
+
+/* スマホ実機確認の指摘対応（2026-12-10） */
+.goal-chart.wait .actual, .goal-chart.wait .actual-fill,
+.goal-chart.wait .shield-pop, .goal-chart.wait .fade-late { animation-play-state: paused; }
+@media (max-width: 640px) {
+  /* ナビと面帯：文字が縦に割れないようにし、押せることを下線で示す */
+  .nav { flex-wrap: wrap; gap: 8px 16px; }
+  .nav a { white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; padding: 4px 2px; }
+  .page-band { font-size: 13px; padding: 9px 10px; gap: 8px; }
+  .page-band a, .page-band .band-label { white-space: nowrap; }
+  .page-band a { text-decoration: underline; text-underline-offset: 3px; }
+  /* ランキング：チャンネル名と回数は左寄せでそろえる */
+  .rank-channel { margin-left: 0; white-space: normal; text-align: left; }
+  .rank-views { text-align: left; }
+}
+
+/* スマホ：ランキングは題を全幅、その下にチャンネル名と回数を左寄せ */
+@media (max-width: 640px) {
+  .rank-title { flex: 1 1 100%; order: 3; }
+  .rank-channel { order: 4; }
+  .rank-views { order: 5; }
+}
+
+/* グラフは静止表示（アニメーションと再生ボタンは廃止 2026-12-10） */
+.goal-chart .actual { animation: none; stroke-dashoffset: 0; }
+.goal-chart .actual-fill { animation: none; opacity: 0.05; }
+.goal-chart .shield-pop { animation: none; transform: scale(1); }
+.goal-chart .fade-late { animation: none; opacity: 1; }
