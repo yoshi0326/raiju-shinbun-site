@@ -654,7 +654,9 @@ body {
   .page-band a { text-decoration: underline; text-underline-offset: 3px; }
 
   /* ティッカー */
-  .ticker { font-size: 11.5px; }
+  /* 数字帯：登録者と総再生を1行目、最新動画を2行目にそろえる */
+  .ticker { font-size: 12px; display: flex; flex-wrap: wrap; justify-content: center; row-gap: 2px; }
+  .ticker span:nth-child(3) { flex-basis: 100%; border-left: none; padding-left: 0; margin-left: 0; }
 
   /* 数字表：5列を詰めて横にはみ出させない */
   .market-table { font-size: 11px; }
