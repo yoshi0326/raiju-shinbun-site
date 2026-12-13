@@ -588,6 +588,9 @@ body { font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "MS Mi
 
 /* 編集部からのお知らせ */
 .notice-box { border: 1px solid #b8b09a; padding: 14px 18px; background: #f1ead6; }
+/* 訂正・ご連絡：事務的な欄なので本文は天気（15px）より一段小さく、行間は広めに */
+.contact-box p { font-size: 13.5px; line-height: 1.9; color: #333333; margin: 0; }
+.contact-box a { color: #111111; text-underline-offset: 3px; }
 .notice-title { font-size: 16px; font-weight: 700; margin: 6px 0 0; }
 
 /* 編集画面（開発時だけ） */
