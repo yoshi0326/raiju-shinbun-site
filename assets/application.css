@@ -226,6 +226,11 @@ body {
   margin: 8px 0 0;
 }
 
+/* 編集部からの一言：トップ記事の直下。入力がある日だけ出る */
+.top-comment { border-left: 3px solid #111111; padding: 4px 0 4px 14px; margin: 16px 0 4px; }
+.top-comment-head { font-size: 12px; font-weight: 700; letter-spacing: 0.15em; color: #5a5348; margin: 0 0 4px; }
+.top-comment p { font-size: 14.5px; line-height: 1.9; margin: 0; }
+
 /* ===== 5. 本日のニュース =============================================== */
 
 .news-list { list-style: none; margin: 0; padding: 0; }
