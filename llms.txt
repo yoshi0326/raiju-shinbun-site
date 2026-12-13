@@ -1,0 +1,16 @@
+# 雷獣新聞
+
+> YouTubeチャンネル「雷獣」のファンが作る非公式の新聞です。雷獣および関係者とは関係ありません。
+> 最新動画・登録者数・再生回数を、朝6:30・昼12:30・夜21:30（日本時間）に集計し、紙の新聞の体裁でお届けします。
+
+## 紙面
+
+- [第1面](https://raiju-shinbun.com/): トップ記事、本日のニュース、カテゴリ別新着、急上昇中の動画、登録者数・総再生回数、天気
+- [番組表](https://raiju-shinbun.com/program/): 雷獣とメンバー個人チャンネルの最新動画一覧
+- [ランキング](https://raiju-shinbun.com/rankings/): 再生回数・コメント数の上位動画
+- [本紙のつくり方](https://raiju-shinbun.com/about/): 非公式であること、記事と数字の作り方、訂正・ご連絡
+
+## 訂正・ご連絡
+
+- メール: desk@raiju-shinbun.com
+- フォーム: https://forms.gle/N5YgbWUrQSacaKX18
