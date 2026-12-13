@@ -679,3 +679,7 @@ body { font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "MS Mi
   .market-table { font-size: 11px; }
   .market-table th, .market-table td { padding: 3px 3px; }
 }
+
+/* 数字表：スマホでは縮めるより横スクロールで読ませる */
+.market-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 640px) { .market-table { font-size: 12px; } .ticker { overflow: hidden; } }
