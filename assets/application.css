@@ -589,6 +589,10 @@ body { font-family: "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "MS Mi
 /* 編集部からのお知らせ */
 .notice-box { border: 1px solid #b8b09a; padding: 14px 18px; background: #f1ead6; }
 /* 訂正・ご連絡：事務的な欄なので本文は天気（15px）より一段小さく、行間は広めに */
+/* 前日比：株価欄の慣習で増は赤、減は青 */
+.market-table .delta.up { color: #b03a2e; font-weight: 700; }
+.market-table .delta.down { color: #2e5a88; }
+.market-table .delta.flat { color: #767676; }
 .contact-box p { font-size: 13.5px; line-height: 1.9; color: #333333; margin: 0; }
 .contact-box h3 { font-size: 16px; }
 .contact-box a, .contact-box a:visited { color: #111111; text-underline-offset: 3px; }
