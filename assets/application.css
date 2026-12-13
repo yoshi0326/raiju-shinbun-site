@@ -625,6 +625,10 @@ body {
 }
 
 @media (max-width: 640px) {
+    /* 題字は全ページ1行に統一（compactでも折り返さない） */
+     .title-en, .nameplate.wsj.compact .title-en { font-size: 32px; white-space: nowrap; }
+     .masthead-top { font-size: 11px; }
+     .masthead-top span { white-space: nowrap; }
   /* 紙面 */
   .headline { font-size: 22px; }
   .lead { font-size: 14.5px; }
