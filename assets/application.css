@@ -280,7 +280,7 @@ body {
   border: 1px solid #d3ccb6;
 }
 
-/* 編集部からのミニゲーム：プレビュー画像（ゲームのOG画像をそのまま使う） */
+/* 編集部からの作品：プレビュー画像（各サイトのOG画像をそのまま使う） */
 .game-thumb {
   width: 100%;
   max-width: 560px;
@@ -289,6 +289,16 @@ body {
   border: 1px solid #d3ccb6;
   display: block;
 }
+
+/* 作品カード：PCでは3列の横並び */
+.works-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.work-card p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.8; }
+.work-card .game-thumb { max-width: 100%; }
+.work-card a { color: #111111; }
 .cat-channel { font-size: 12px; color: #767676; margin: 0 0 4px; }
 .cat-title { font-size: 18px; font-weight: 700; line-height: 1.5; margin: 0; }
 .cat-title a { color: #111111; text-decoration: none; }
@@ -677,6 +687,10 @@ body {
 
   /* カテゴリは1段に */
   .category-flow { grid-template-columns: 1fr; background: none; }
+
+  /* 作品カード：スマホでは横スクロールで横並びを保つ（数字表と同じ流儀） */
+  .works-row { display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 14px; }
+  .work-card { flex: 0 0 238px; }
 
   /* 番組表：写真を左に小さく、時刻と題を右に。スクロール量を減らす */
   .program-grid { grid-auto-rows: auto; }
