@@ -78,6 +78,7 @@ body {
   letter-spacing: 0.6em;
   margin: 0;
   color: #111111;
+  font-weight: 400;
 }
 .title-en {
   font-family: "Playfair Display", Georgia, "Times New Roman", serif;
@@ -87,7 +88,7 @@ body {
   margin: 2px 0 2px;
 }
 .nameplate.wsj.compact .title-en { font-size: 40px; }
-.title-sub { font-size: 14px; letter-spacing: 0.5em; margin: 2px 0 0; color: #555555; }
+.title-sub { font-size: 14px; letter-spacing: 0.5em; margin: 2px 0 0; color: #555555; font-weight: 400; }
 
 /* 題字下の数字の帯（株価ティッカー風）。区切りは縦罫 */
 .ticker {
