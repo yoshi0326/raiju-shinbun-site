@@ -291,10 +291,10 @@ body {
   display: block;
 }
 
-/* 作品カード：PCでは3列の横並び */
+/* 作品カード：PCでは4列の横並び */
 .works-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 .work-card p { margin: 0 0 6px; font-size: 13.5px; line-height: 1.8; }
